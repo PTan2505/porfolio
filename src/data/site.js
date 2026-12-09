@@ -24,7 +24,7 @@ export const profile = {
 }
 
 export const navLinks = [
-  { label: 'Work', to: '/#work', count: '05' },
+  { label: 'Work', to: '/#work', count: '06' },
   { label: 'Service', to: '/#service', count: '04' },
   { label: 'Experience', to: '/#experience', count: '2y+' },
   { label: 'About', to: '/about' },
@@ -146,7 +146,7 @@ export const skillGroups = [
 
 export const stats = [
   { value: '2+', label: 'Years building products' },
-  { value: '05', label: 'Shipped projects' },
+  { value: '06', label: 'Shipped projects' },
   { value: '03', label: 'Devs led on Lowca' },
   { value: '02', label: 'Platforms — Web & Mobile' },
 ]

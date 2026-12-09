@@ -177,7 +177,7 @@ export default function ProjectCover({ project, className }) {
   const Motif = MOTIFS[cover.motif] ?? Pulse
 
   if (image) {
-    return <img src={image} alt={`${title} preview`} loading="lazy" className={cn('h-full w-full object-cover', className)} />
+    return <img src={image} alt={`${title} preview`} loading="lazy" className={cn('h-full w-full object-cover object-left-top', className)} />
   }
 
   return (

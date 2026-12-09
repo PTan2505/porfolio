@@ -17,8 +17,17 @@ Tailwind names: `text-ink`, `bg-paper`, `bg-night`, `border-ink/10`, `text-paper
 To re-theme, change only these variables (the swap from light→dark was done this way).
 
 ## Typography
-- **Manrope Variable** for everything (`--font-sans`, `--font-heading`); Geist Variable as `--font-mono` (counts like `[05]`, list numbers).
-- Hero name: **Apexor** (Igor Ovsyannykov, single weight 400, very wide geometric display), uppercase, `letterSpacing 0.02`, rendered by TechText canvas; falls back to Manrope. Loaded via `@font-face` in index.css from `src/assets/fonts/apexor.otf` (25 KB). Because it is so wide, the width-fit makes the name ~105 px tall at 1440 px (Manrope was ~187 px). Only the hero name uses it.
+Three typefaces, each with one job:
+
+| Font | Token / class | Used for |
+|---|---|---|
+| **Apexor** (display, very wide, single weight) | `--font-hero` / `font-hero` | hero name (TechText canvas, via its `fontFamily` prop), ghost words behind section titles |
+| **Astravolt** (rounded techno display, single weight) | `--font-title` / `font-title` | section titles, hero role "Frontend Developer" |
+| **Manrope Variable** | `--font-sans`, `--font-heading` | everything else: body, nav, cards, Service rows, Contact headline, footer name, About h1 |
+
+Geist Variable is `--font-mono` (counts like `[05]`, list numbers). Both display fonts load via `@font-face` in index.css from `src/assets/fonts/` (Astravolt: `.ttf` primary, `.otf` fallback).
+
+- Hero name: **Apexor**, uppercase, `letterSpacing 0.02`; falls back to Manrope. Because it is so wide, the width-fit makes the name ~105 px tall at 1440 px (Manrope was ~187 px).
 - Section headings: `TITLE` (no slash prefix) in **Astravolt** (Stylin Studio, single weight 400, rounded techno display with real lowercase; `font-title` token, falls back to Manrope), `clamp(2.875rem,calc(6vw+10px),5.125rem)` (46–82 px), **bold** (browser-synthesised — Astravolt ships Regular only), uppercase, normal tracking, animated by SplitText (chars, mask). "SELECTED WORK" may wrap at 375 px.
 - Ghost words behind headings: **Apexor** (`font-hero` token), uppercase, tracking 0.04em, gradient-filled (`ghost-title` on paper, `ghost-title-dark` on night). Auto-fit to the heading width via `useFitWidth` in `SectionHeading.jsx`: never larger than the original `clamp(4.5rem,15vw,13rem)`, and shrinks below it when the word would overflow (e.g. "TESTIMONIALS" ≈ 41px at 375px wide).
 - Body 15–18px, `leading-relaxed`.
@@ -33,10 +42,14 @@ To re-theme, change only these variables (the swap from light→dark was done th
 - **SocialPill(s)** — outline pills with icons (GitHub, Email, Download CV, phone).
 - **SectionHeading** — **centred** `TITLE` (default `align="center"`) + centred ghost word + optional `aside` stacked below (e.g. "2+ years of experience"). `align="left"` still supported.
 - **ProjectCard** — rounded card, cover (16:11), category chip, hover ↗ circle, title, 2-line summary, tag chips.
-- **ProjectCover** — generated monochrome cover art per project (`cover: { tone, motif, logo?, label }` in projects.js; motifs `devices | pulse | editor | cards | dashboard`). Tones were flipped for the dark theme so covers contrast with black cards. Add `image` to a project to use a real screenshot instead.
-- **Service accordion** — big uppercase rows; open row becomes a `night` card with description, tags and a tilted project-cover preview (≥lg).
+- **ProjectCover** — generated monochrome cover art per project (`cover: { tone, motif, logo?, label }` in projects.js; motifs `devices | pulse | editor | cards | dashboard`). Tones were flipped for the dark theme so covers contrast with black cards. Add `image` to a project to use a real screenshot instead. Screenshots are `object-cover` pinned **top-left** so logos and page titles survive the 16:11 / 4:3 / 16:9 crops (PIVOT uses one).
+- **Service accordion** — uppercase Manrope rows at `text-subheading` (32 px); open row becomes a `night` card with description, tags and a tilted project-cover preview (≥lg). The row's ↗ toggles open (known inconsistency: ↗ means "navigate" elsewhere).
 - **Experience list** — rows on `night`, hover dims others and shows a cursor-following project preview (pointer devices only).
-- **Contact** — "HAVE A PROJECT IN MIND?" + form (visible labels, inline errors on blur, focus first invalid field, loading/success/error states) + social pills.
+- **Contact** — "HAVE A PROJECT IN MIND?" (Manrope extrabold, not Astravolt) + form (visible labels, inline errors on blur, focus first invalid field, loading/success/error states) + social pills. The form's transport `src/lib/contact.js` is a stub: it shows success without sending.
+- **Footer** — large name in Manrope with "PHUC" outlined (`text-outline`) and "TAN" solid; differs from the solid Apexor hero name (open question in HANDOFF.md).
+
+## Known design debt
+The Impeccable audit/critique (2026-10-25) backlog lives in HANDOFF.md → "Review backlog". Headlines: the contact form doesn't send; TODO placeholders are live; project covers are wireframes, not real UI; form placeholders (2.99:1) and input borders (1.28:1) fail WCAG; the name appears in three different type treatments.
 
 ## Hero specifics
 - Background: React Bits **GridScan** (dark mode), `linesColor #3a3a3a`, `scanColor #f5f5f5`, `dpr 1.25` (perf cap).
@@ -55,3 +68,5 @@ To re-theme, change only these variables (the swap from light→dark was done th
 - Container `max-w-7xl px-4 sm:px-6`; sections `py-28 sm:py-36`.
 - `main` has `overflow-x-clip` (ghost words/marquee must not create horizontal scroll — body-level clip did not work on mobile).
 - Skip link, focus-visible outlines (2px ink), focus moves to `main` on route change, `aria-*` on menus/accordions/tabs, page titles via `usePageTitle`.
+- Every animated React Bits component checks `prefers-reduced-motion` (both marquees stop); on top of that, a blanket CSS rule shortens all animations/transitions to 0.01 ms.
+- Body/secondary text contrast: ink on paper 18.2:1, ink-soft on paper 7.85:1, night-muted on night 5.71:1 (all AA).

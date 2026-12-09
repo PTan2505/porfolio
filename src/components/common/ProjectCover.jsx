@@ -177,7 +177,17 @@ export default function ProjectCover({ project, className }) {
   const Motif = MOTIFS[cover.motif] ?? Pulse
 
   if (image) {
-    return <img src={image} alt={`${title} preview`} loading="lazy" className={cn('h-full w-full object-cover object-left-top', className)} />
+    return (
+      <img
+        src={image}
+        alt={`${title} preview`}
+        loading="lazy"
+        className={cn(
+          'h-full w-full object-cover object-left-top grayscale transition-[filter,scale] duration-500 ease-out hover:scale-105 hover:grayscale-0 group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:scale-105 group-focus-visible:grayscale-0',
+          className
+        )}
+      />
+    )
   }
 
   return (

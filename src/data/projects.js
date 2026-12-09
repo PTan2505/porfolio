@@ -32,6 +32,32 @@ export const projects = [
     cover: { tone: 'light', motif: 'devices', logo: asset('/images/lowca-logo.svg'), label: 'Lowca' },
   },
   {
+    slug: 'pivot',
+    title: 'PIVOT — UI Reference Library for Claude Code',
+    short: 'A local library of UI references that Claude Code designs from, with mockups you approve before anything is built.',
+    category: 'Personal',
+    tags: ['Open Source', 'Next.js + MCP'],
+    role: 'Creator & Sole Developer',
+    period: 'Oct 2026 - Now',
+    description:
+      'PIVOT is a personal library of UI references and the place where Claude Code designs from it. You collect screenshots of real websites (full pages, sections, interaction states and recorded motion), and in any project Claude searches your references, writes a short brief and puts mockups in PIVOT. Nothing is built until you approve one. It runs locally on your machine and is open source under the MIT licence.',
+    stack: ['Next.js 16', 'React', 'TypeScript', 'Tailwind CSS v4', 'shadcn/ui', 'TanStack Query', 'Drizzle ORM', 'PGlite', 'PostgreSQL', 'Playwright', 'MCP SDK', 'Chrome Extension (MV3)', 'Cloudflare R2', 'pnpm workspaces'],
+    responsibilities: [
+      'Designed and built the whole product solo: a pnpm monorepo with a Next.js 16 web app, a Chrome MV3 extension, a stdio MCP server and the pivot-studio CLI.',
+      'Built full-page capture with Playwright’s Chromium that scrolls the whole page first and records interaction states and motion, with references tagged by page type, domain, style and pattern.',
+      'Wrote the Claude Code plugin: an MCP server plus /pivot:design and /pivot:redesign skills that search the library, shortlist references, write a brief and save 2–3 mockups to PIVOT.',
+      'Added an owner-only approval gate: designs are approved with a passphrase only the owner knows, the API answers only on 127.0.0.1, and writes need an API token.',
+      'Made storage local-first with PGlite and local files, with optional Postgres (Neon) and Cloudflare R2 for users who bring their own.',
+      'Open-sourced it under MIT and published it to npm as pivot-studio (Nov 2026), with tagged releases v0.6–v0.8.',
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/PTan2505/pivot' },
+      { label: 'npm — pivot-studio', href: 'https://www.npmjs.com/package/pivot-studio' },
+    ],
+    image: asset('/images/pivot-library.webp'),
+    cover: { tone: 'dark', motif: 'cards', label: 'PIVOT' },
+  },
+  {
     slug: 'pulse-api',
     title: 'The Pulse API',
     short: 'Short description of the product and your contribution — TODO.',

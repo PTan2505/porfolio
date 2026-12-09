@@ -24,7 +24,7 @@ Built across one long Claude Code session (desktop app, local). This file is the
 9. **Sub-heading size:** hero role and Service item titles share one token, `--text-subheading` = **32 px**. The owner explicitly rejected a shared JS className constant ("no, undo it") and asked for **no inline custom values** → it is a CSS token used as `text-subheading`.
 10. **Buttons:** custom `PillButton` was replaced by React Bits **SpecularButton (Glass preset)**, then the owner asked to **use the React Bits component directly — no wrapper** → `PillButton.jsx` deleted. **Magnet** (buttons following the cursor) **removed** and its file deleted. The ↗ arrow icon was put back as button content.
 11. **Deploy:** GitHub Pages; repo made public; owner chose to **publish the CV as is** (it contains street address + phone).
-12. **PIVOT project (2026-12-09):** the owner's open-source PIVOT (github.com/PTan2505/pivot, npm `pivot-studio`) added as a Personal project, second on the grid (home shows it in place of the Pulse TODO card). Facts come from the PIVOT repo (first commit 2026-10-27, MIT, npm 2026-11-18, v0.6–v0.8). Its image is the owner's own Library screenshot `public/images/pivot-library.webp`, **in colour** (first colour on the site; grayscale offered, not decided). Work count and "Shipped projects" stat → 06. The CV is a Canva design: paste-ready text was given to the owner; `public/cv/` still holds the old PDF until they export a new one.
+12. **PIVOT project (2026-12-09):** the owner's open-source PIVOT (github.com/PTan2505/pivot, npm `pivot-studio`) added as a Personal project, second on the grid (home shows it in place of the Pulse TODO card). Facts come from the PIVOT repo (first commit 2026-10-27, MIT, npm 2026-11-18, v0.6–v0.8). Its image is the owner's own Library screenshot `public/images/pivot-library.webp`, shown **grayscale, colour + 105% zoom on hover** (owner's choice, 2026-12-09). Work count and "Shipped projects" stat → 06. The CV is a Canva design: paste-ready text was given to the owner; `public/cv/` still holds the old PDF until they export a new one.
 
 ## Owner working style (learned)
 - Prefers **React Bits components used as-is**; dislikes custom wrappers around them.
@@ -91,7 +91,6 @@ The owner had not yet chosen which of these to tackle when the session ended.
 - Ghost words get tiny on phones (≈27–57 px, smaller than the titles) — hide below a size, or let them crop?
 - Dragged hero letters pass **behind** the portrait — raise them above while dragging?
 - After the critique: which area first (contact form, TODO content, real project imagery, structure)?
-- Show the PIVOT screenshot in colour or grayscale?
 
 ## Known caveats
 - **Public repo + public site expose:** the CV (street address + phone — owner's choice), the demo-licence font files (redistribution may not be allowed — check or buy licences), and two unlinked source photos in `public/` (`no_background.png`, original JPG).

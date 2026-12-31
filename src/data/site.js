@@ -24,7 +24,7 @@ export const profile = {
 }
 
 export const navLinks = [
-  { label: 'Work', to: '/#work', count: '06' },
+  { label: 'Work', to: '/#work', count: '07' },
   { label: 'Service', to: '/#service', count: '04' },
   { label: 'Experience', to: '/#experience', count: '2y+' },
   { label: 'About', to: '/about' },
@@ -68,11 +68,10 @@ export const services = [
 // Newest first. `project` links the hover preview to a project cover.
 export const experience = [
   {
-    company: 'The Pulse API',
-    role: 'Role — TODO',
-    period: 'TODO — Now',
-    project: 'pulse-api',
-    placeholder: true,
+    company: 'PULSE AI LABS',
+    role: 'Frontend Developer',
+    period: 'Oct 2026 - Now',
+    project: 'pulse-platform',
   },
   {
     company: 'Lowca — Capstone Project',
@@ -146,7 +145,7 @@ export const skillGroups = [
 
 export const stats = [
   { value: '2+', label: 'Years building products' },
-  { value: '06', label: 'Shipped projects' },
+  { value: '07', label: 'Shipped projects' },
   { value: '03', label: 'Devs led on Lowca' },
   { value: '02', label: 'Platforms — Web & Mobile' },
 ]
